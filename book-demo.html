@@ -1369,6 +1369,29 @@ main.fpg~.ft::before{display:none!important}
 #mp-platform .cols section:first-child .mit small{font-size:15px!important}
 /* header logo 125px wide (Lana, 2026-11-23) */
 nav#nav .logo svg,.drawer .logo svg{width:125px!important;height:auto!important}
+
+/* no letter spacing anywhere on the site: navigation, titles, subtexts, descriptions, buttons, popups (Lana, 2026-12-09) */
+*,*::before,*::after{letter-spacing:0!important}
+
+/* header buttons (Lana, 2026-12-10): white "Try for free", lavender #D4DBF9 "Book demo" with an arrow, black bold sentence-case text, 12px corners */
+nav#nav .r .pill{height:40px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:700;text-transform:none;color:#000!important;box-shadow:none!important}
+nav#nav .r .pill.tf{background:#fff!important}
+nav#nav .r .pill.p{background:#D4DBF9!important;gap:8px}
+nav#nav .r .pill.p::after{content:"";width:15px;height:15px;flex:0 0 15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h10M8.5 3.5 13 8l-4.5 4.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h10M8.5 3.5 13 8l-4.5 4.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+nav#nav .r .pill.tf:hover{background:#f2f5fd!important}
+nav#nav .r .pill.p:hover{background:#c6cff6!important}
+nav#nav.lt .r .pill,nav#nav.mo .r .pill{box-shadow:inset 0 0 0 1px rgba(10,16,32,.12)!important}
+@media(max-width:760px){nav#nav .r .pill{height:36px;padding:0 13px;font-size:13px;border-radius:10px}nav#nav .r .pill.p{gap:6px}nav#nav .r .pill.p::after{width:12px;height:12px;flex-basis:12px}}
+
+/* section CTA buttons = header buttons (Lana, 2026-12-10): white "Try for free", lavender "Book demo" + arrow, black bold 15px, 40px tall, 12px corners */
+#start .btn,#contact .btn,#results .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:700;line-height:1;text-transform:none;color:#000!important;background:#fff!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#start .btn.p,#contact .btn.p,#results .btn.p{background:#D4DBF9!important}
+#start .btn.p::after,#contact .btn.p::after,#results .btn.p::after{content:"";width:15px;height:15px;flex:0 0 15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h10M8.5 3.5 13 8l-4.5 4.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h10M8.5 3.5 13 8l-4.5 4.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#start .btn:hover,#contact .btn:hover,#results .btn:hover{background:#f2f5fd!important}
+#start .btn.p:hover,#contact .btn.p:hover,#results .btn.p:hover{background:#c6cff6!important}
+#start .btn[href="contact.html"],#contact .btn[href="contact.html"],#results .btn[href="contact.html"]{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+#start .btn[href="contact.html"]:hover,#contact .btn[href="contact.html"]:hover,#results .btn[href="contact.html"]:hover{background:rgba(255,255,255,.1)!important}
+@media(max-width:760px){#start .btn,#contact .btn,#results .btn{height:36px;padding:0 13px;font-size:13px;border-radius:10px}#start .btn.p::after,#contact .btn.p::after,#results .btn.p::after{width:12px;height:12px;flex-basis:12px}}
 </style></head>
 <body>
 <nav id="nav"><a class="logo" href="index.html" aria-label="Logmind"><svg aria-hidden="true" focusable="false" viewBox="0 0 160 49" fill="none" xmlns="http://www.w3.org/2000/svg">
