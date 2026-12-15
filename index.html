@@ -1803,7 +1803,7 @@ frame();
  [1029,285, 1209,166,'l'], // Root cause -> cylinder top
  [953,460, 830,470,'r'], // 75% fewer false alerts -> base plate
  [589,144, 450,257,'r'], // NL + SQL search -> Ingesting logs card
- [1277,506, 1178,722,'b'], // One search -> cube 2
+ [424,48, 263,124,'r'], // One search -> Receiving data card
  [749,305, 682,410,'b'], // Millions of events -> Correlating events card
  [1029,305, 1209,166,'l'], // Every system -> cylinder
  [1481,623, 1391,797,'b'] // All systems healthy -> cube 4
@@ -1814,16 +1814,20 @@ const svg=document.createElementNS(ns,'svg');svg.id='chipLines';svg.setAttribute
 document.getElementById('chips').before(svg);
 const L=chips.map((c,i)=>{c.dataset.k=P[i][4];const g=document.createElementNS(ns,'g'),r=document.createElementNS(ns,'circle'),d=document.createElementNS(ns,'circle'),l=document.createElementNS(ns,'line');
  r.setAttribute('class','ring');r.setAttribute('r',7);d.setAttribute('r',3);g.append(l,r,d);svg.append(g);return{g,l,r,d,on:null}});
-const base=ui,btn=document.querySelector('.r .pill.p'),img=document.getElementById('heroImg');let lastOx=null,lastZ=null;const ZM=.45,FX=1561,FY=720;
+const base=ui,btn=document.querySelector('.r .pill.p'),img=document.getElementById('heroImg');let lastOx=null,lastZ=null;const ZM=.45,FX=1561,FY=720,ZC=.5,CX=660,CY=200,TX=.6,TY=.4;
 ui=function(p,t){base(p,t);
  const vw=innerWidth,vh=innerHeight,dw=Math.max(vw,vh*2),dh=dw/2,oy=(vh-dh)/2,k=dw/1774;let ox=(vw-dw)/2;
   /* pin: right edge of the 4th cube (x 1561 in the frame) lines up with the header Book demo button, >=641px */
   if(vw>=641&&btn){const br=btn.getBoundingClientRect().right;if(br>0)ox=Math.min(0,br-1561*k)}
   if(ox!==lastOx){lastOx=ox;img.style.backgroundPosition=ox+'px 50%,50% 50%'}
   /* zoom toward the cubes once the title has gone and the tabs show (Lana 2026-12-15) */
-  const zp=cl((p-.03)/.13),z=vw<641?1:1+ZM*(zp<.5?2*zp*zp:1-Math.pow(-2*zp+2,2)/2),fx=ox+FX*k,fy=oy+FY*k;
-  if(z!==lastZ){lastZ=z;img.style.transformOrigin=fx+'px '+fy+'px';img.style.transform=z===1?'':'scale('+z+')'}
-  const X=x=>fx+(ox+x*k-fx)*z,Y=y=>fy+(oy+y*k-fy)*z;
+  /* camera: zoom toward the cubes once the tabs show; during "Investigate and discover" pan to the log cards (Lana 2026-12-15) */
+  const E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,zp=E(cl((p-.03)/.13)),wc=vw<641?0:E(cl((p-.56)/.07))*(1-E(cl((p-.79)/.07)));
+  const z=vw<641?1:1+ZM*zp,fx=ox+FX*k,fy=oy+FY*k;
+  const zc=1+ZC,cx=ox+CX*k,cy=oy+CY*k,ax=(1-wc)*fx*(1-z)+wc*(vw*TX-cx*zc),ay=(1-wc)*fy*(1-z)+wc*(vh*TY-cy*zc),zz=(1-wc)*z+wc*zc;
+  const key=ax.toFixed(1)+','+ay.toFixed(1)+','+zz.toFixed(4);
+  if(key!==lastZ){lastZ=key;img.style.transformOrigin='0 0';img.style.transform=zz===1&&!ax&&!ay?'':'translate('+ax+'px,'+ay+'px) scale('+zz+')'}
+  const X=x=>ax+(ox+x*k)*zz,Y=y=>ay+(oy+y*k)*zz;
  chips.forEach((c,i)=>{const q=P[i],o=L[i],w=c.offsetWidth,h=c.offsetHeight,m=12,s=q[4];
   let ex=X(q[2]),ey=Y(q[3]);
   /* keep the whole chip on screen */
